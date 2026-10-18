@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AI SOC: Streamlit",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {"PYTHONIOENCODING": "utf-8"},
+      "justMyCode": true
+    },
+    {
+      "name": "AI SOC: Offline demo",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "ai_soc",
+      "args": ["demo"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {"PYTHONIOENCODING": "utf-8"},
+      "justMyCode": true
+    }
+  ]
+}
