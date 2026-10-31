@@ -21,12 +21,17 @@ Hermes의 40개 지표 JSON 직접 연동, 통합 버전 회귀 테스트, 장�
 ## 다운로드 및 데모 실행
 
 새 Windows PC의 PowerShell 기준입니다.
-Git, Python 3.11 이상과 비공개 저장소 접근 권한이 필요합니다.
+Git, Python 3.11 이상과 비공개 저장소 접근 권한이 필요합니다. 아래 clone 명령은 원격에 원고 브랜치가 배포된 경우의 예시입니다. 현재 개정 작업은 로컬 `docs/ai-soc-book`에서 진행했으며 커밋·푸시하지 않았습니다. 배포본의 브랜치·태그와 접근 권한은 별도로 확인해야 합니다.
 
 ```powershell
-git clone -b feature/ai-soc-integration https://github.com/realthoroughbred/ai_soc.git
+git clone -b docs/ai-soc-book https://github.com/realthoroughbred/ai_soc.git
 cd ai_soc
 python -m venv .venv
+$env:DATA_SOURCE = 'sample'
+$env:ANALYSIS_MODE = 'demo_rules'
+$env:DB_PATH = 'var/book_demo/soc.db'
+$env:REPORT_DIR = 'var/book_demo/reports'
+$env:SAMPLE_PATH = 'data/book_sample.jsonl'
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m ai_soc demo
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
@@ -42,7 +47,9 @@ python -m venv .venv
 - Hermes 실제 수집에는 Docker 접근 권한과 `kt66-web` 컨테이너가 필요합니다.
 - 실제 로그·DB·비밀 설정·cron 설정은 저장소에 포함되지 않습니다.
 - 새 환경의 수집·동기화·자동 분석 예약 작업은 별도로 설정해야 합니다.
-- 실습서 원고는 아직 포함하지 않았습니다.
+- [실습서 전체 목차](docs/book/00_목차.md): 2026-10-31 통합 코드 기준 개정 원고입니다. 1~12장과 편집자 검증 체크리스트를 포함합니다.
+- [12장 로그 연동 실습](docs/book/12_Hermes_로그_연동과_분석_큐_실습.md): DB 분리, 신규 이벤트 큐 등록, 1건 워커, 결과 추적과 실패 복구를 다룹니다.
+- 문서 개정은 신규 환경 설치·실제 모델·운영 안정성 검증 완료를 뜻하지 않습니다. 기준 코드와 남은 검증은 [13장](docs/book/13_편집자_검토_체크리스트_및_부족한_자료.md)에 기록합니다.
 
 ## 상세 문서
 
