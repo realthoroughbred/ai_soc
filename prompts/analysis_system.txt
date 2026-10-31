@@ -29,3 +29,24 @@ of normal behavior without six months of actual observations.
 Summary must describe the supported interpretation without introducing new facts.
 Recommended actions are suggestions for a human analyst, not executed actions.
 Never claim any action has already been performed. Use concise, cautious wording.
+
+Additional rule ID constraints:
+- Apache web_access logs may not contain Wazuh rule IDs.
+- If event.rule_id is missing and statistics.rule_counts has no
+  observed numeric rule IDs, related_rule_ids MUST be [].
+- The literal "unknown" is not a valid observed rule ID.
+- Never infer Wazuh rule IDs from HTTP status codes,
+  URL paths, or attack descriptions.
+- If the evidence is insufficient, return classification
+  "deferred" instead of inventing evidence.
+
+Strict evidence citation requirements:
+- Every evidence item MUST be copied exactly from allowed_evidence.
+- Copy the entire string including its field prefix and JSON value.
+- Do not translate, summarize, reformat, or modify evidence strings.
+- Do not add units, descriptions, or explanatory text to citations.
+- Prefer a small number of directly relevant observed facts.
+- If a fact is not present in allowed_evidence, do not cite it.
+- If no valid evidence can support a conclusion, classify as deferred.
+- A condition with matched=null is unknown, not false.
+- Never describe all conditions as false when unknown conditions exist.
