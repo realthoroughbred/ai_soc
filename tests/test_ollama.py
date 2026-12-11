@@ -46,7 +46,13 @@ def test_four_classifications_and_bound_identity(event, classification):
         return httpx.Response(200, json={"message": {"content": json.dumps(judgment(classification))}})
 
     result = make_client(handler).analyze(event, {"total_events": 1})
-    assert result.classification == classification
+    expected_classification = (
+        "deferred" if classification == "false_positive"
+        else classification
+    )
+    assert result.classification == expected_classification
+    if classification == "false_positive":
+        assert result.status == "review_missing_benign_support"
     assert result.mode == "ollama"
     assert result.event_id == event.event_id
     assert result.source_ip == event.source_ip
