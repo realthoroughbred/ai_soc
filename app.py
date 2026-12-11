@@ -4,6 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -102,7 +103,22 @@ def render_workspace(settings, service):
         st.caption("높은 규칙 레벨과 공격 판정은 별도 지표입니다. 공격 판정도 침해 성공의 확정은 아닙니다.")
         if latest:
             counts = pd.Series([LABELS[r.classification] for r in latest.values()]).value_counts()
-            st.bar_chart(counts, color="#40d9ae")
+            chart_data = counts.rename_axis("분류").reset_index(name="건수")
+            chart = alt.Chart(chart_data).mark_bar(
+                color="#40d9ae",
+                size=70
+            ).encode(
+                x=alt.X(
+                    "분류:N",
+                    axis=alt.Axis(labelAngle=0, title=None),
+                    sort=None
+                ),
+                y=alt.Y("건수:Q", axis=alt.Axis(title=None, format="d")),
+                tooltip=["분류:N", "건수:Q"]
+            ).properties(height=300)
+
+            st.markdown("**건수**")
+            st.altair_chart(chart, use_container_width=True)
         st.subheader("시간대별 탐지")
         if observed_times:
             times = pd.Series(pd.to_datetime(observed_times, utc=True)).dt.floor("h").dt.tz_convert(settings.timezone)

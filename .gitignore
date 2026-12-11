@@ -25,3 +25,10 @@ build/
 # Only the reviewed synthetic fixture belongs in this repository.
 data/*
 !data/sample_alerts.jsonl
+
+# Hermes local data and backups
+*.bak
+*.bak.*
+/hermes/data/
+/hermes/logs/
+/hermes/reports/

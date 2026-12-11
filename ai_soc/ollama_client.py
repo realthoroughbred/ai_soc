@@ -146,6 +146,22 @@ def validate_judgment(
         rules.add(event.rule_id)
     if any(rule not in rules for rule in judgment.related_rule_ids):
         return deferred_result(event, statistics, model, "unsupported_rule", mode=mode)
+    # Direct Ollama results must not claim a confirmed false positive
+    # without application-verified benign support.
+    # This exception is strictly limited to the built-in synthetic demo.
+    if judgment.classification == "false_positive":
+        demo_benign_support = (
+            event.source == "sample"
+            and event.synthetic
+            and event.source_ip == "192.0.2.50"
+            and event.category == "monitoring"
+        )
+        if not demo_benign_support:
+            return deferred_result(
+                event, statistics, model,
+                "review_missing_benign_support", mode=mode
+            )
+
     if judgment.classification != "deferred" and (
         not judgment.evidence or event.source_ip is None or event.timestamp is None
     ):
